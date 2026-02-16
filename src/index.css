@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-romantic-50 text-gray-800 font-sans antialiased overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .romantic-card {
+    @apply bg-white/70 backdrop-blur-md rounded-3xl shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300;
+  }
+
+  .glass-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-transparent via-romantic-50/20 to-romantic-50 backdrop-blur-[2px];
+  }
+}
+
+/* Bokeh Effect */
+.bokeh-particle {
+  @apply absolute rounded-full pointer-events-none;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes bokeh-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.2);
+    opacity: 0.6;
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.8);
+    opacity: 0.4;
+  }
+}
+
+/* Door opening effects - Light Theme */
+.door-container {
+  perspective: 2000px;
+}
+
+.door-panel {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  z-index: 20;
+}
+
+.door-left {
+  transform-origin: left;
+}
+
+.door-right {
+  transform-origin: right;
+}
+
+.door-container:hover .door-left,
+.door-container.open .door-left {
+  transform: rotateY(-110deg);
+}
+
+.door-container:hover .door-right,
+.door-container.open .door-right {
+  transform: rotateY(110deg);
+}
+
+/* Falling Hearts */
+.heart-particle {
+  position: fixed;
+  top: -50px;
+  pointer-events: none;
+  z-index: 50;
+  animation: fall var(--duration) linear infinite;
+  opacity: var(--opacity);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(var(--rotation));
+  }
+}
+
+/* Floating animation */
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
